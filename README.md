@@ -44,32 +44,37 @@ If not, you will typically need to disassemble the keyboard to access the back o
 
 ## Software Setup
 
-The instructions below use [uv](https://docs.astral.sh/uv/), but you can also install with other tools such as pipx.
+The instructions below use [uv](https://docs.astral.sh/uv/).
 
-First, install the tool. This will add a `keyboard-latency-test` executable.
+First, open a terminal to a directory where you want to put the repo and run the following commands. This will clone the repo, create a virtual environment with system site packages so it can access the GPIO libraries that come preinstalled with Raspberry Pi OS, and install the other dependencies.
 
 ```bash
-uv tool install git+https://github.com/joelspadin/keyboard-latency-tester
+git clone https://github.com/joelspadin/keyboard-latency-tester
+cd keyboard-latency-tester
+uv venv --system-site-packages
+uv sync
 ```
+
+You can then run the latency test script with `uv run latency-test`.
 
 ## Usage
 
 To print a list of the attached keyboards, run:
 
 ```bash
-keyboard-latency-test --list
+uv run latency-test --list
 ```
 
 Some keyboards will appear as multiple input devices. If you aren't sure which one is correct, you can scan to see which one responds to a triggered key press:
 
 ```bash
-keyboard-latency-test --scan
+uv run latency-test --scan
 ```
 
 To test the keyboard at index 2, run:
 
 ```bash
-keyboard-latency-test -i 2
+uv run latency-test -i 2
 ```
 
 If there is only one keyboard or it's the first in the list, you can omit the `-i` argument.
@@ -77,13 +82,13 @@ If there is only one keyboard or it's the first in the list, you can omit the `-
 To write the results to a CSV file, add `-o` followed by the file name:
 
 ```bash
-keyboard-latency-test -o result.csv
+uv run latency-test -o result.csv
 ```
 
 For a full list of options, run:
 
 ```bash
-keyboard-latency-test --help
+uv run latency-test --help
 ```
 
 ## Results

@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.scripts]
-keyboard-latency-test = "keyboard_latency_tester:main"
+latency-test = "keyboard_latency_tester:main"
 
 [dependency-groups]
 dev = [
