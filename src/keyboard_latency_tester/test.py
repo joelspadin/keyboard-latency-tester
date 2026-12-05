@@ -1,7 +1,7 @@
-from contextlib import contextmanager
 import random
 import time
-from typing import Optional
+from contextlib import contextmanager
+
 from gpiozero import LED
 
 from .event import EventDevice, get_devices
@@ -69,7 +69,7 @@ def learn_trigger_key(gpio: LED, device: EventDevice, timeout=3) -> int:
 def run_test(
     gpio: LED,
     device: EventDevice,
-    key_code: Optional[int] = None,
+    key_code: int | None = None,
     min_delay=0.05,
     max_delay=1,
     iterations=100,
@@ -108,7 +108,7 @@ def run_test(
 
                 elapsed = event.timestamp - start
                 if elapsed < 0:
-                    raise Exception(
+                    raise RuntimeError(
                         "Keyboard sent a key before it was triggered. "
                         "Is your trigger set up properly?"
                     )

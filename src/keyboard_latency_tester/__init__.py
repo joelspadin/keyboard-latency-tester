@@ -1,14 +1,15 @@
 import argparse
-from contextlib import contextmanager
-from pathlib import Path
 import sys
 import time
-from typing import Iterable, Optional
+from collections.abc import Iterable
+from contextlib import contextmanager
+from pathlib import Path
+
 from gpiozero import LED
 from tabulate import tabulate
 
-from . import get_keyboards, learn_trigger_key, run_test
 from .event import BUS_BLUETOOTH, BUS_USB, EventDevice
+from .test import get_keyboards, learn_trigger_key, run_test
 
 DEFAULT_PIN = "GPIO21"
 DEFAULT_N = 100
@@ -17,7 +18,7 @@ DEFAULT_TMAX = 1000
 
 
 @contextmanager
-def outfile(path: Optional[Path]):
+def outfile(path: Path | None):
     if path is None:
         yield sys.stdout
     else:
@@ -199,5 +200,4 @@ def main():
         print("Timed out waiting for triggered key")
 
 
-if __name__ == "__main__":
-    main()
+

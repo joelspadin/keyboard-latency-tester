@@ -1,12 +1,11 @@
-from dataclasses import dataclass, field
 import os
-from pathlib import Path
-import time
-from typing import BinaryIO, Optional
 import re
 import struct
 import subprocess
-
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import BinaryIO
 
 PROC_DEVICES = Path("/proc/bus/input/devices")
 
@@ -88,7 +87,7 @@ class EventDevice:
     handlers: list[str] = field(default_factory=list)
 
     @property
-    def path(self) -> Optional[Path]:
+    def path(self) -> Path | None:
         try:
             event = next(x for x in self.handlers if x.startswith("event"))
             return Path("/dev/input") / event
@@ -102,7 +101,7 @@ class EventDevice:
     def open(self) -> EventFile:
         return EventFile(self.name, self.path.open("rb"))
 
-    def get_interval(self) -> Optional[int]:
+    def get_interval(self) -> int | None:
         if self.bus == BUS_USB:
             return self._get_usb_interval()
         if self.bus == BUS_BLUETOOTH:

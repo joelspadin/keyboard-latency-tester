@@ -38,16 +38,18 @@ Connect pins 3 and 4 of the optocoupler to either side of a switch on the keyboa
 
 ![Circuit diagram](doc/circuit.png)
 
-If the keyboard has hotswap sockets, you can take an extra, sacrificial switch, open it, remove the spring and slider, and solder wires onto the two contacts inside. Use heat shrink tubing or something else nonconductive to keep the contacts from touching. 
+If the keyboard has hotswap sockets, you can take an extra, sacrificial switch, open it, remove the spring and slider, and solder wires onto the two contacts inside. Use heat shrink tubing or something else nonconductive to keep the contacts from touching.
 
 If not, you will typically need to disassemble the keyboard to access the back of its PCB and tape a pair of wires to a switch's solder joints (you can also do this with a hotswap keyboard if you don't want to destroy a switch).
 
 ## Software Setup
 
-Clone this repo, then open a terminal to the repo directory and install dependencies:
+The instructions below use [uv](https://docs.astral.sh/uv/), but you can also install with other tools such as pipx.
+
+First, install the tool. This will add a `keyboard-latency-test` executable.
 
 ```bash
-pip install -r requirements.txt
+uv tool install git+https://github.com/joelspadin/keyboard-latency-tester
 ```
 
 ## Usage
@@ -55,19 +57,19 @@ pip install -r requirements.txt
 To print a list of the attached keyboards, run:
 
 ```bash
-./test --list
+keyboard-latency-test --list
 ```
 
 Some keyboards will appear as multiple input devices. If you aren't sure which one is correct, you can scan to see which one responds to a triggered key press:
 
 ```bash
-./test --scan
+keyboard-latency-test --scan
 ```
 
 To test the keyboard at index 2, run:
 
 ```bash
-./test -i 2
+keyboard-latency-test -i 2
 ```
 
 If there is only one keyboard or it's the first in the list, you can omit the `-i` argument.
@@ -75,13 +77,13 @@ If there is only one keyboard or it's the first in the list, you can omit the `-
 To write the results to a CSV file, add `-o` followed by the file name:
 
 ```bash
-./test -o result.csv
+keyboard-latency-test -o result.csv
 ```
 
 For a full list of options, run:
 
 ```bash
-./test --help
+keyboard-latency-test --help
 ```
 
 ## Results
@@ -219,10 +221,10 @@ CONFIG_ZMK_KSCAN_DEBOUNCE_RELEASE_MS=5
 
 The `results` folder contains a Jupyter notebook for visualizing the results.
 
-To update the notebook with new results, first install dependencies:
+To update the notebook with new results, first install [uv](https://docs.astral.sh/uv/) if needed, then run the following command to install dependencies.
 
 ```
-pip install -r requirements.chart.txt
+uv sync --all-groups
 ```
 
 Then open [`results/chart.ipynb`](results/chart.ipynb) in [Visual Studio Code](https://code.visualstudio.com/) or [Jupyter](https://docs.jupyter.org/en/latest/install.html) and run all cells.

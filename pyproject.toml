@@ -1,0 +1,29 @@
+[project]
+name = "keyboard-latency-tester"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [{ name = "Joel Spadin", email = "joelspadin@gmail.com" }]
+dependencies = [
+  "gpiozero>=2.0.1.post3",
+  "tabulate>=0.10.0",
+]
+
+[project.scripts]
+keyboard-latency-test = "keyboard_latency_tester:main"
+
+[dependency-groups]
+dev = [
+  "ruff>=0.17.6",
+]
+chart = [
+  "ipykernel>=7.4.0",
+  "matplotlib>=3.11.2",
+  "pandas>=3.1.2",
+  "seaborn>=0.13.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"

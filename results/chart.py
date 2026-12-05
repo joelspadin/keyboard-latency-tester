@@ -1,12 +1,12 @@
+import re
 from dataclasses import dataclass
 from itertools import chain
 from pathlib import Path
-import re
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
-import matplotlib.patheffects as patheffects
 import pandas as pd
+from matplotlib import patheffects
 
 RESULTS_DIR = Path(__file__).parent
 NAME_REPLACEMENTS = {
@@ -37,7 +37,7 @@ def get_file_metadata(path: Path) -> tuple[str, str, str]:
     relative_path = path.relative_to(RESULTS_DIR)
     parts = relative_path.with_suffix("").parts
     if len(parts) != 3:
-        raise Exception(
+        raise RuntimeError(
             f'Expected "results/firmware/keyboard/settings.csv" but got {relative_path}'
         )
 
@@ -78,7 +78,6 @@ def get_line_x(line: plt.Line2D):
 
 
 def add_median_text(fig: plt.Figure, ax: plt.Axes):
-    renderer = fig.canvas.get_renderer()
     color = mpl.rcParams["xtick.color"]
     stroke = mpl.rcParams["figure.facecolor"]
     effects = [patheffects.Stroke(linewidth=4, foreground=stroke), patheffects.Normal()]
@@ -97,8 +96,8 @@ def add_median_text(fig: plt.Figure, ax: plt.Axes):
         text.set_path_effects(effects)
 
         # Shift text to the side if it won't fit inside the bar.
-        text_bb = text.get_window_extent(renderer)
-        patch_bb = patch.get_window_extent(renderer)
+        text_bb = text.get_window_extent()
+        patch_bb = patch.get_window_extent()
 
         if text_bb.width > patch_bb.width * 0.75:
             text.set_x(whisker_x + padding)
